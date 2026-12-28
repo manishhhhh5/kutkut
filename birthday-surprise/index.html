@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Birthday Surprise ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="hearts"></div>
+
+    <audio id="music" loop>
+        <source src="images/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Welcome -->
+
+    <section class="welcome" id="welcome">
+
+        <p>A LITTLE SOMETHING FOR YOU</p>
+
+        <h1>Hey kutkut! ♡</h1>
+
+        <p>I had prepared a little surprise for you.</p>
+
+        <button onclick="startWebsite()">
+            Open Your Surprise →
+        </button>
+
+    </section>
+
+
+    <!-- Main Website -->
+
+    <main id="main" class="hidden">
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+            <p>TODAY IS ALL ABOUT YOU</p>
+
+            <h1>
+                Happy Birthday
+                <br>
+                <span>Bhumi (bhu) ♡</span>
+            </h1>
+
+            <p>
+                The world became a little more manhush
+                on the day you were born.
+            </p>
+
+            <a href="#cake"> chal niche Scroll kar  ↓</a>
+
+        </section>
+
+
+        <!-- Cake -->
+
+        <section class="cake-section" id="cake">
+
+            <h2>Make a Wish! ✨</h2>
+
+            <p>Every candle holds a little wish for you.</p>
+
+            <div class="cake">
+
+                <div class="candles" id="candles">
+
+                    <div class="candle">🔥</div>
+                    <div class="candle">🔥</div>
+                    <div class="candle">🔥</div>
+
+                </div>
+
+                <div class="cake-top"></div>
+                <div class="cake-body"></div>
+
+            </div>
+
+            <button id="blowButton" onclick="blowCandles()">
+                Blow the Candles (fhuk maar)🎂
+            </button>
+
+            <p id="wish"></p>
+
+        </section>
+
+
+        <!-- Memories -->
+
+        <section class="memories">
+
+            <p>LITTLE PIECES OF HAPPINESS</p>
+
+            <h2>Beautiful Memories ♡</h2>
+
+            <div class="gallery">
+
+                <div class="card">
+                    <img src="bhumi3.jpg">
+                    <p>its YOU ✨</p>
+                </div>
+
+                <div class="card">
+                    <img src="bhumi.jpg">
+                    <p>One of my favourites ♡</p>
+                </div>
+
+                <div class="card">
+                    <img src="bhumi2.jpg">
+                    <p>Forever memorable</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Letter -->
+
+        <section class="letter-section">
+
+            <p>SOMETHING FROM MY HEART</p>
+
+            <h2>A Little Letter For You 💌</h2>
+
+            <button onclick="openLetter()">
+                Read Your Letter
+            </button>
+
+            <div class="letter hidden" id="letter">
+
+                <h3>Dear bhu,</h3>
+
+                <p>
+                    Happy Birthday!
+
+                    I hope this new chapter of your life
+                    brings you endless happiness, beautiful
+                    memories and everything your heart wishes for.
+
+                    Never stop smiling, never stop dreaming,
+                    and never forget how special you are.
+
+                    May life always be kind to you.
+
+                    You deserve all the beautiful things
+                    this world has to offer.
+
+                    Keep shining. ♡
+                </p>
+
+                <h3>With lots of love ♡</h3>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Surprise -->
+
+        <section class="final">
+
+            <h2>One Last Thing...</h2>
+
+            <p>I saved something special for the end.</p>
+
+            <button onclick="finalSurprise()">
+                Click for the Final Surprise ♡
+            </button>
+
+            <div id="finalMessage" class="hidden">
+
+                <h1>YOU ARE SPECIAL! ♡</h1>
+
+                <p>
+                    Out of all the people in this world,
+                    I'm glad that I got to know you.
+                </p>
+
+                <h2>May your smile never fade. ✨</h2>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Made with love, just for you ♡
+            <br>
+            Happy Birthday!
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+```
