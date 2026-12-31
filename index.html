@@ -207,88 +207,71 @@
     </main>
 
     <script src="script.js"></script>
-
-<!-- ================= START LOCK SCREEN + SONG ================= -->
+<!-- ================= START LOCK SCREEN (DDMMYYYY) ================= -->
 <style>
   #kutkut-lock-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
+    position: fixed; inset: 0; z-index: 999999;
     background: repeating-linear-gradient(90deg, #d8c2ef 0px, #d8c2ef 44px, #faf6ec 44px, #faf6ec 88px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    overflow-y: auto;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; overflow-y: auto; transition: opacity 0.6s ease, visibility 0.6s ease;
     font-family: system-ui, -apple-system, sans-serif;
   }
   #kutkut-lock-screen.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
-  .lock-container { max-width: 380px; width: 100%; text-align: center; }
+  .lock-container { max-width: 400px; width: 100%; text-align: center; }
   .lock-badge {
     display: inline-block; background: #966fd6; color: #faf6ec;
     font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px;
     text-transform: uppercase; padding: 5px 14px; border-radius: 50px;
-    margin-bottom: 10px; box-shadow: 0 4px 12px rgba(124, 86, 184, 0.25);
+    margin-bottom: 8px; box-shadow: 0 4px 12px rgba(124, 86, 184, 0.25);
   }
   .lock-title-main {
-    font-family: Georgia, serif; font-weight: 700; font-size: 3.3rem;
-    color: #7c56b8; line-height: 0.9; margin: 0;
-    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.9);
+    font-family: Georgia, serif; font-weight: 700; font-size: 3.1rem;
+    color: #7c56b8; line-height: 0.9; margin: 0; text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.9);
   }
   .lock-title-sub {
-    font-family: Georgia, serif; font-style: italic; font-size: 2.3rem;
-    color: #9b7ede; margin: 0 0 18px;
-    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.9);
+    font-family: Georgia, serif; font-style: italic; font-size: 2.1rem;
+    color: #9b7ede; margin: 0 0 16px; text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.9);
   }
   .keypad-card {
     background: rgba(250, 246, 236, 0.96); border: 3px solid #966fd6;
     outline: 3px dashed #cbb2ee; outline-offset: -8px; border-radius: 32px;
-    padding: 26px 24px 22px; margin: 0 auto; width: 290px;
+    padding: 24px 18px 20px; margin: 0 auto; width: 325px; max-width: 95%;
     box-shadow: 0 14px 32px rgba(105, 65, 165, 0.22);
   }
-  .keypad-label { color: #7c56b8; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; }
-  .passcode-boxes { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
+  .keypad-label { color: #7c56b8; font-size: 0.9rem; font-weight: 700; margin-bottom: 14px; }
+  .passcode-boxes {
+    display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 18px;
+  }
+  .pass-sep { color: #966fd6; font-weight: 700; font-size: 1.1rem; padding: 0 2px; }
   .pass-box {
-    width: 44px; height: 46px; background: #9b7ede; border: 2px solid #7c56b8;
-    border-radius: 10px; color: #fff; font-size: 1.35rem; font-weight: 700;
+    width: 28px; height: 36px; background: #9b7ede; border: 2px solid #7c56b8;
+    border-radius: 8px; color: #fff; font-size: 1.1rem; font-weight: 700;
     display: flex; align-items: center; justify-content: center;
     transition: transform 0.15s ease, background 0.2s ease;
   }
   .pass-box.filled { background: #6f42c1; transform: scale(1.06); }
-  .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+  .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; padding: 0 12px; }
   .key-btn {
     background: rgba(155, 126, 222, 0.14); border: 1.5px solid rgba(150, 111, 214, 0.35);
-    color: #7c56b8; font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700;
-    padding: 8px 0; cursor: pointer; border-radius: 14px; transition: all 0.15s ease;
+    color: #7c56b8; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700;
+    padding: 7px 0; cursor: pointer; border-radius: 14px; transition: all 0.15s ease;
   }
   .key-btn:hover { background: #966fd6; color: #fff; }
   .key-btn:active { transform: scale(0.92); }
-  .key-btn.symbol { font-family: system-ui, sans-serif; font-size: 1.1rem; }
+  .key-btn.symbol { font-family: system-ui, sans-serif; font-size: 1.05rem; }
   .enter-pill-btn {
     background: #7c56b8; border: none; color: #fff; font-family: Georgia, serif;
-    font-style: italic; font-size: 1.25rem; font-weight: 700; padding: 8px 42px;
+    font-style: italic; font-size: 1.2rem; font-weight: 700; padding: 8px 42px;
     border-radius: 50px; cursor: pointer; box-shadow: 0 6px 15px rgba(124, 86, 184, 0.28);
   }
-  #dob-error-msg { color: #d63384; font-size: 0.8rem; margin-top: 10px; min-height: 18px; font-weight: 600; }
+  #dob-error-msg { color: #d63384; font-size: 0.78rem; margin-top: 10px; min-height: 18px; font-weight: 600; }
   @keyframes shakeBox { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
   .shake { animation: shakeBox 0.3s ease; }
-  #music-toggle-btn {
-    position: fixed; bottom: 18px; right: 18px; z-index: 99999;
-    width: 46px; height: 46px; border-radius: 50%; border: 2px solid #966fd6;
-    background: #faf6ec; color: #7c56b8; font-size: 1.25rem; cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.18); display: none; align-items: center; justify-content: center;
-  }
   #mic-blow-status {
     display: none; margin-top: 12px; padding: 10px 16px; background: #fff0f5;
     border: 1px dashed #d63384; border-radius: 12px; color: #d63384; font-weight: bold; font-size: 0.95rem;
   }
 </style>
-
-<audio id="bday-song" preload="auto" loop>
-  <source src="birthday.mpeg" type="audio/mpeg">
-</audio>
-<button type="button" id="music-toggle-btn" title="Mute / Play Music">🔊</button>
 
 <div id="kutkut-lock-screen">
   <div class="lock-container">
@@ -296,10 +279,13 @@
     <h1 class="lock-title-main">unlock</h1>
     <div class="lock-title-sub">for surprise ♡</div>
     <div class="keypad-card" id="keypad-card">
-      <div class="keypad-label">Enter your birthday (DDMM)</div>
+      <div class="keypad-label">Enter your birthday (DD-MM-YYYY)</div>
       <div class="passcode-boxes" id="passcode-boxes">
         <div class="pass-box"></div><div class="pass-box"></div>
+        <span class="pass-sep">-</span>
         <div class="pass-box"></div><div class="pass-box"></div>
+        <span class="pass-sep">-</span>
+        <div class="pass-box"></div><div class="pass-box"></div><div class="pass-box"></div><div class="pass-box"></div>
       </div>
       <div class="keypad-grid">
         <button type="button" class="key-btn" data-num="1">1</button>
@@ -323,14 +309,12 @@
 
 <script>
 (function() {
-  const CORRECT_DOB = "2011";
+  const CORRECT_DOB = "04012011";
   let code = "";
   const boxes = document.querySelectorAll("#passcode-boxes .pass-box");
   const screen = document.getElementById("kutkut-lock-screen");
   const msg = document.getElementById("dob-error-msg");
   const card = document.getElementById("keypad-card");
-  const song = document.getElementById("bday-song");
-  const musicBtn = document.getElementById("music-toggle-btn");
 
   function render() {
     boxes.forEach((b, i) => { b.textContent = code[i] || ""; b.classList.toggle("filled", i < code.length); });
@@ -340,25 +324,18 @@
     if (code === CORRECT_DOB) {
       msg.style.color = "#2b9348";
       msg.textContent = "Unlocked! Happy Birthday ♡";
-      song.play().catch(() => {});
-      musicBtn.style.display = "flex";
       setTimeout(() => screen.classList.add("unlocked"), 280);
     } else {
       msg.style.color = "#d63384";
-      msg.textContent = "Wrong date! Hint: DDMM 🎂";
+      msg.textContent = "Wrong date! Hint: DD-MM-YYYY 🎂";
       card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
       code = ""; render();
     }
   }
 
   function add(d) {
-    if (code.length < 4) { code += d; render(); msg.textContent = ""; if (code.length === 4) setTimeout(check, 220); }
+    if (code.length < 8) { code += d; render(); msg.textContent = ""; if (code.length === 8) setTimeout(check, 220); }
   }
-
-  musicBtn.onclick = () => {
-    if (song.paused) { song.play(); musicBtn.textContent = "🔊"; }
-    else { song.pause(); musicBtn.textContent = "🔇"; }
-  };
 
   document.querySelectorAll(".key-btn[data-num]").forEach(b => b.onclick = () => add(b.dataset.num));
   document.getElementById("key-clear").onclick = () => { code = code.slice(0, -1); render(); msg.textContent = ""; };
@@ -372,6 +349,20 @@
   });
 
   window.addEventListener("DOMContentLoaded", () => {
+    // Ensure any audio on the page only starts when entering the Happy Birthday Bhumi screen
+    const existingAudios = Array.from(document.querySelectorAll("audio"));
+    existingAudios.forEach(a => { a.pause(); a.currentTime = 0; });
+
+    const openBtn = Array.from(document.querySelectorAll("button, a, div")).find(el =>
+      el.textContent && el.textContent.includes("Open Your Surprise") && el.children.length === 0
+    );
+    if (openBtn && existingAudios.length > 0) {
+      openBtn.addEventListener("click", () => {
+        existingAudios.forEach(a => { if (a.paused) a.play().catch(() => {}); });
+      });
+    }
+
+    // Microphone candle blow feature
     const blowBtn = Array.from(document.querySelectorAll("button, a, div")).find(el =>
       el.textContent && el.textContent.includes("Blow the Candles") && el.children.length === 0
     );
@@ -403,11 +394,9 @@
   });
 })();
 </script>
-<!-- ================= END LOCK SCREEN + SONG ================= -->
+<!-- ================= END LOCK SCREEN (DDMMYYYY) ================= -->
 
-
-
-    
+  
 </body>
 
 </html>
