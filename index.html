@@ -208,6 +208,296 @@
 
     <script src="script.js"></script>
 
+<!-- ================= START FIXED LOCK SCREEN ================= -->
+<style>
+  #kutkut-lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: repeating-linear-gradient(90deg, #d8c2ef 0px, #d8c2ef 44px, #faf6ec 44px, #faf6ec 88px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #kutkut-lock-screen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .lock-container {
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+  }
+  .lock-badge {
+    display: inline-block;
+    background: #966fd6;
+    color: #faf6ec;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(124, 86, 184, 0.25);
+  }
+  .lock-title-main {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 3.3rem;
+    color: #7c56b8;
+    line-height: 0.9;
+    margin: 0;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.9);
+  }
+  .lock-title-sub {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 2.3rem;
+    color: #9b7ede;
+    margin: 0 0 18px;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .keypad-card {
+    background: rgba(250, 246, 236, 0.96);
+    border: 3px solid #966fd6;
+    outline: 3px dashed #cbb2ee;
+    outline-offset: -8px;
+    border-radius: 32px;
+    padding: 26px 24px 22px;
+    margin: 0 auto;
+    width: 290px;
+    box-shadow: 0 14px 32px rgba(105, 65, 165, 0.22);
+  }
+  .keypad-label {
+    color: #7c56b8;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .passcode-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .pass-box {
+    width: 44px;
+    height: 46px;
+    background: #9b7ede;
+    border: 2px solid #7c56b8;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .pass-box.filled {
+    background: #6f42c1;
+    transform: scale(1.06);
+  }
+  .keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .key-btn {
+    background: rgba(155, 126, 222, 0.14);
+    border: 1.5px solid rgba(150, 111, 214, 0.35);
+    color: #7c56b8;
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 8px 0;
+    cursor: pointer;
+    border-radius: 14px;
+    transition: all 0.15s ease;
+  }
+  .key-btn:hover {
+    background: #966fd6;
+    color: #fff;
+  }
+  .key-btn:active {
+    transform: scale(0.92);
+  }
+  .key-btn.symbol {
+    font-family: system-ui, sans-serif;
+    font-size: 1.1rem;
+  }
+  .enter-pill-btn {
+    background: #7c56b8;
+    border: none;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 8px 42px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(124, 86, 184, 0.28);
+  }
+  .enter-pill-btn:hover {
+    background: #653fa3;
+  }
+  #dob-error-msg {
+    color: #d63384;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    min-height: 18px;
+    font-weight: 600;
+  }
+  @keyframes shakeBox {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+  }
+  .shake { animation: shakeBox 0.3s ease; }
+  #mic-blow-status {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #fff0f5;
+    border: 1px dashed #d63384;
+    border-radius: 12px;
+    color: #d63384;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+</style>
+
+<div id="kutkut-lock-screen">
+  <div class="lock-container">
+    <div class="lock-badge">✨ Top Secret Birthday Surprise ✨</div>
+    <h1 class="lock-title-main">unlock</h1>
+    <div class="lock-title-sub">for surprise ♡</div>
+    <div class="keypad-card" id="keypad-card">
+      <div class="keypad-label">Enter your birthday (DDMM)</div>
+      <div class="passcode-boxes" id="passcode-boxes">
+        <div class="pass-box"></div>
+        <div class="pass-box"></div>
+        <div class="pass-box"></div>
+        <div class="pass-box"></div>
+      </div>
+      <div class="keypad-grid">
+        <button type="button" class="key-btn" data-num="1">1</button>
+        <button type="button" class="key-btn" data-num="2">2</button>
+        <button type="button" class="key-btn" data-num="3">3</button>
+        <button type="button" class="key-btn" data-num="4">4</button>
+        <button type="button" class="key-btn" data-num="5">5</button>
+        <button type="button" class="key-btn" data-num="6">6</button>
+        <button type="button" class="key-btn" data-num="7">7</button>
+        <button type="button" class="key-btn" data-num="8">8</button>
+        <button type="button" class="key-btn" data-num="9">9</button>
+        <button type="button" class="key-btn symbol" id="key-clear">⌫</button>
+        <button type="button" class="key-btn" data-num="0">0</button>
+        <button type="button" class="key-btn symbol" id="key-reset">↺</button>
+      </div>
+      <button type="button" class="enter-pill-btn" id="dob-enter-btn">enter</button>
+      <div id="dob-error-msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const CORRECT_DOB = "0401";
+  let code = "";
+  const boxes = document.querySelectorAll("#passcode-boxes .pass-box");
+  const screen = document.getElementById("kutkut-lock-screen");
+  const msg = document.getElementById("dob-error-msg");
+  const card = document.getElementById("keypad-card");
+
+  function render() {
+    boxes.forEach((b, i) => {
+      b.textContent = code[i] || "";
+      b.classList.toggle("filled", i < code.length);
+    });
+  }
+
+  function check() {
+    if (code === CORRECT_DOB) {
+      msg.style.color = "#2b9348";
+      msg.textContent = "Unlocked! Happy Birthday ♡";
+      setTimeout(() => screen.classList.add("unlocked"), 280);
+    } else {
+      msg.style.color = "#d63384";
+      msg.textContent = "Wrong date! Hint: DDMM 🎂";
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+      code = "";
+      render();
+    }
+  }
+
+  function add(d) {
+    if (code.length < 4) {
+      code += d;
+      render();
+      msg.textContent = "";
+      if (code.length === 4) setTimeout(check, 220);
+    }
+  }
+
+  document.querySelectorAll(".key-btn[data-num]").forEach(b => b.onclick = () => add(b.dataset.num));
+  document.getElementById("key-clear").onclick = () => { code = code.slice(0, -1); render(); msg.textContent = ""; };
+  document.getElementById("key-reset").onclick = () => { code = ""; render(); msg.textContent = ""; };
+  document.getElementById("dob-enter-btn").onclick = check;
+  document.addEventListener("keydown", e => {
+    if (screen.classList.contains("unlocked")) return;
+    if (e.key >= "0" && e.key <= "9") add(e.key);
+    else if (e.key === "Backspace") { code = code.slice(0, -1); render(); }
+    else if (e.key === "Enter") check();
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const blowBtn = Array.from(document.querySelectorAll("button, a, div")).find(el =>
+      el.textContent && el.textContent.includes("Blow the Candles") && el.children.length === 0
+    );
+    if (!blowBtn) return;
+    const badge = document.createElement("div");
+    badge.id = "mic-blow-status";
+    badge.textContent = "🎤 Blow into your phone's mic now! 💨";
+    blowBtn.parentNode.insertBefore(badge, blowBtn.nextSibling);
+    let active = false, done = false;
+    blowBtn.addEventListener("click", async e => {
+      if (done || active || !navigator.mediaDevices) return;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        e.stopImmediatePropagation();
+        active = true;
+        badge.style.display = "inline-block";
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        ctx.createMediaStreamSource(stream).connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        (function loop() {
+          if (done) return;
+          analyser.getByteFrequencyData(data);
+          if (data.reduce((a, b) => a + b, 0) / data.length > 45) {
+            done = true;
+            stream.getTracks().forEach(t => t.stop());
+            badge.textContent = "🎉 Yay! Wish made! ✨";
+            blowBtn.click();
+          } else requestAnimationFrame(loop);
+        })();
+      } catch (err) { done = true; }
+    }, true);
+  });
+})();
+</script>
+<!-- ================= END FIXED LOCK SCREEN ================= -->
 
     
 </body>
